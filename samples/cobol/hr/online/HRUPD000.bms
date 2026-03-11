@@ -1,0 +1,244 @@
+         PRINT NOGEN
+***********************************************************************
+* HRUPD000 - BMS MAP FOR EMPLOYEE MAINTENANCE SCREEN
+*            CICS TRANSACTION: HUPD
+***********************************************************************
+HRUPDMP  DFHMSD TYPE=&SYSPARM,                                        X
+               MODE=INOUT,                                             X
+               LANG=COBOL,                                             X
+               STORAGE=AUTO,                                           X
+               CTRL=(FREEKB,FRSET),                                    X
+               TIOAPFX=YES,                                            X
+               TERM=3270-2
+*
+HRUPDM1  DFHMDI SIZE=(24,80),                                         X
+               LINE=1,                                                 X
+               COLUMN=1
+*
+* --- TITLE LINE ---
+         DFHMDF POS=(01,01),LENGTH=07,                                 X
+               ATTRB=(ASKIP,BRT),                                      X
+               INITIAL='HRUPD00'
+         DFHMDF POS=(01,18),LENGTH=44,                                 X
+               ATTRB=(ASKIP,BRT),                                      X
+               INITIAL='*** EMPLOYEE MAINTENANCE SYSTEM ***'
+DTEFLD   DFHMDF POS=(01,71),LENGTH=08,                                X
+               ATTRB=(ASKIP,NORM)
+*
+* --- ACTION AND EMPLOYEE ID ---
+         DFHMDF POS=(03,02),LENGTH=07,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='ACTION:'
+ACTEFLD  DFHMDF POS=(03,10),LENGTH=01,                                X
+               ATTRB=(UNPROT,BRT,IC,FSET)
+         DFHMDF POS=(03,12),LENGTH=01,                                 X
+               ATTRB=(ASKIP,DRK)
+         DFHMDF POS=(03,15),LENGTH=24,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='(A=ADD U=UPD D=DEL V=VIEW)'
+         DFHMDF POS=(03,45),LENGTH=12,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='EMPLOYEE ID:'
+EMPID    DFHMDF POS=(03,58),LENGTH=06,                                 X
+               ATTRB=(UNPROT,BRT,FSET)
+         DFHMDF POS=(03,65),LENGTH=01,                                 X
+               ATTRB=(ASKIP,DRK)
+*
+* --- PERSONAL DATA ---
+         DFHMDF POS=(05,02),LENGTH=10,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='LAST NAME:'
+LNAME    DFHMDF POS=(05,13),LENGTH=25,                                 X
+               ATTRB=(UNPROT,NORM)
+         DFHMDF POS=(05,39),LENGTH=01,ATTRB=(ASKIP,DRK)
+         DFHMDF POS=(05,42),LENGTH=11,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='FIRST NAME:'
+FNAME    DFHMDF POS=(05,54),LENGTH=20,                                 X
+               ATTRB=(UNPROT,NORM)
+         DFHMDF POS=(05,75),LENGTH=01,ATTRB=(ASKIP,DRK)
+*
+         DFHMDF POS=(06,02),LENGTH=03,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='MI:'
+MINIT    DFHMDF POS=(06,06),LENGTH=01,                                 X
+               ATTRB=(UNPROT,NORM)
+         DFHMDF POS=(06,08),LENGTH=01,ATTRB=(ASKIP,DRK)
+         DFHMDF POS=(06,12),LENGTH=04,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='SSN:'
+SSN      DFHMDF POS=(06,17),LENGTH=09,                                 X
+               ATTRB=(UNPROT,NORM)
+         DFHMDF POS=(06,27),LENGTH=01,ATTRB=(ASKIP,DRK)
+         DFHMDF POS=(06,32),LENGTH=04,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='DOB:'
+DOB      DFHMDF POS=(06,37),LENGTH=08,                                 X
+               ATTRB=(UNPROT,NORM),                                    X
+               INITIAL='YYYYMMDD'
+         DFHMDF POS=(06,46),LENGTH=01,ATTRB=(ASKIP,DRK)
+         DFHMDF POS=(06,50),LENGTH=07,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='GENDER:'
+GENDER   DFHMDF POS=(06,58),LENGTH=01,                                 X
+               ATTRB=(UNPROT,NORM)
+         DFHMDF POS=(06,60),LENGTH=01,ATTRB=(ASKIP,DRK)
+         DFHMDF POS=(06,63),LENGTH=08,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='MARITAL:'
+MARIT    DFHMDF POS=(06,72),LENGTH=01,                                 X
+               ATTRB=(UNPROT,NORM)
+         DFHMDF POS=(06,74),LENGTH=01,ATTRB=(ASKIP,DRK)
+*
+* --- ADDRESS DATA ---
+         DFHMDF POS=(08,02),LENGTH=07,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='ADDR 1:'
+ADDR1    DFHMDF POS=(08,10),LENGTH=30,                                 X
+               ATTRB=(UNPROT,NORM)
+         DFHMDF POS=(08,41),LENGTH=01,ATTRB=(ASKIP,DRK)
+         DFHMDF POS=(09,02),LENGTH=07,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='ADDR 2:'
+ADDR2    DFHMDF POS=(09,10),LENGTH=30,                                 X
+               ATTRB=(UNPROT,NORM)
+         DFHMDF POS=(09,41),LENGTH=01,ATTRB=(ASKIP,DRK)
+         DFHMDF POS=(10,02),LENGTH=05,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='CITY:'
+CITY     DFHMDF POS=(10,08),LENGTH=20,                                 X
+               ATTRB=(UNPROT,NORM)
+         DFHMDF POS=(10,29),LENGTH=01,ATTRB=(ASKIP,DRK)
+         DFHMDF POS=(10,32),LENGTH=06,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='STATE:'
+STATE    DFHMDF POS=(10,39),LENGTH=02,                                 X
+               ATTRB=(UNPROT,NORM)
+         DFHMDF POS=(10,42),LENGTH=01,ATTRB=(ASKIP,DRK)
+         DFHMDF POS=(10,46),LENGTH=04,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='ZIP:'
+ZIPCD    DFHMDF POS=(10,51),LENGTH=10,                                 X
+               ATTRB=(UNPROT,NORM)
+         DFHMDF POS=(10,62),LENGTH=01,ATTRB=(ASKIP,DRK)
+*
+* --- EMPLOYMENT DATA ---
+         DFHMDF POS=(12,02),LENGTH=05,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='DEPT:'
+DEPTCD   DFHMDF POS=(12,08),LENGTH=04,                                 X
+               ATTRB=(UNPROT,NORM)
+         DFHMDF POS=(12,13),LENGTH=01,ATTRB=(ASKIP,DRK)
+         DFHMDF POS=(12,16),LENGTH=06,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='TITLE:'
+JTITLE   DFHMDF POS=(12,23),LENGTH=30,                                 X
+               ATTRB=(UNPROT,NORM)
+         DFHMDF POS=(12,54),LENGTH=01,ATTRB=(ASKIP,DRK)
+*
+         DFHMDF POS=(13,02),LENGTH=06,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='GRADE:'
+JGRADE   DFHMDF POS=(13,09),LENGTH=02,                                 X
+               ATTRB=(UNPROT,NORM)
+         DFHMDF POS=(13,12),LENGTH=01,ATTRB=(ASKIP,DRK)
+         DFHMDF POS=(13,16),LENGTH=10,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='HIRE DATE:'
+HIRED    DFHMDF POS=(13,27),LENGTH=08,                                 X
+               ATTRB=(UNPROT,NORM),                                    X
+               INITIAL='YYYYMMDD'
+         DFHMDF POS=(13,36),LENGTH=01,ATTRB=(ASKIP,DRK)
+         DFHMDF POS=(13,40),LENGTH=07,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='STATUS:'
+STATUS   DFHMDF POS=(13,48),LENGTH=01,                                 X
+               ATTRB=(UNPROT,NORM)
+         DFHMDF POS=(13,50),LENGTH=01,ATTRB=(ASKIP,DRK)
+         DFHMDF POS=(13,53),LENGTH=15,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='(A/I/T/L)'
+*
+* --- COMPENSATION DATA ---
+         DFHMDF POS=(15,02),LENGTH=09,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='PAY TYPE:'
+PAYTYP   DFHMDF POS=(15,12),LENGTH=01,                                 X
+               ATTRB=(UNPROT,NORM)
+         DFHMDF POS=(15,14),LENGTH=01,ATTRB=(ASKIP,DRK)
+         DFHMDF POS=(15,17),LENGTH=07,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='(S/H)'
+         DFHMDF POS=(15,28),LENGTH=07,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='SALARY:'
+SALARY   DFHMDF POS=(15,36),LENGTH=11,                                 X
+               ATTRB=(UNPROT,NORM)
+         DFHMDF POS=(15,48),LENGTH=01,ATTRB=(ASKIP,DRK)
+         DFHMDF POS=(15,52),LENGTH=05,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='FREQ:'
+PAYFQ    DFHMDF POS=(15,58),LENGTH=01,                                 X
+               ATTRB=(UNPROT,NORM)
+         DFHMDF POS=(15,60),LENGTH=01,ATTRB=(ASKIP,DRK)
+         DFHMDF POS=(15,63),LENGTH=09,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='(W/B/M)'
+*
+* --- DEDUCTIONS ---
+         DFHMDF POS=(17,02),LENGTH=13,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='FED EXEMPT:'
+FEDEX    DFHMDF POS=(17,16),LENGTH=02,                                 X
+               ATTRB=(UNPROT,NORM)
+         DFHMDF POS=(17,19),LENGTH=01,ATTRB=(ASKIP,DRK)
+         DFHMDF POS=(17,22),LENGTH=12,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='STATE EXEMP:'
+STEX     DFHMDF POS=(17,35),LENGTH=02,                                 X
+               ATTRB=(UNPROT,NORM)
+         DFHMDF POS=(17,38),LENGTH=01,ATTRB=(ASKIP,DRK)
+         DFHMDF POS=(17,42),LENGTH=06,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='401K%:'
+K401P    DFHMDF POS=(17,49),LENGTH=05,                                 X
+               ATTRB=(UNPROT,NORM)
+         DFHMDF POS=(17,55),LENGTH=01,ATTRB=(ASKIP,DRK)
+*
+         DFHMDF POS=(18,02),LENGTH=07,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='HEALTH:'
+HLTH     DFHMDF POS=(18,10),LENGTH=02,                                 X
+               ATTRB=(UNPROT,NORM)
+         DFHMDF POS=(18,13),LENGTH=01,ATTRB=(ASKIP,DRK)
+         DFHMDF POS=(18,16),LENGTH=16,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='(00/01/02)'
+         DFHMDF POS=(18,36),LENGTH=07,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='DENTAL:'
+DNTL     DFHMDF POS=(18,44),LENGTH=01,                                 X
+               ATTRB=(UNPROT,NORM)
+         DFHMDF POS=(18,46),LENGTH=01,ATTRB=(ASKIP,DRK)
+         DFHMDF POS=(18,50),LENGTH=07,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='VISION:'
+VISN     DFHMDF POS=(18,58),LENGTH=01,                                 X
+               ATTRB=(UNPROT,NORM)
+         DFHMDF POS=(18,60),LENGTH=01,ATTRB=(ASKIP,DRK)
+*
+* --- CONFIRMATION LINE ---
+CNFRM    DFHMDF POS=(20,02),LENGTH=50,                                X
+               ATTRB=(ASKIP,BRT)
+*
+* --- MESSAGE LINE ---
+MSG      DFHMDF POS=(21,02),LENGTH=70,                                 X
+               ATTRB=(ASKIP,BRT)
+*
+* --- FUNCTION KEY LINE ---
+         DFHMDF POS=(23,02),LENGTH=70,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='PF3=EXIT  PF5=CONFIRM  ENTER=PROCESS'
+*
+         DFHMSD TYPE=FINAL
+         END

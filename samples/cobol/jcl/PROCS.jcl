@@ -1,0 +1,123 @@
+//*
+//********************************************************************
+//* PROCS - Cataloged Procedures for COBOL Compile/Link
+//*         IBM Enterprise COBOL for z/OS
+//********************************************************************
+//*
+//*------------------------------------------------------------------
+//* COBCL - Compile and Link-Edit a COBOL program
+//*------------------------------------------------------------------
+//COBCL    PROC MBR=,
+//         SRCLIB='HRPAY.COBOL.SOURCE',
+//         CPYLIB='HRPAY.COBOL.COPYLIB',
+//         LOADLIB='HRPAY.COBOL.LOADLIB'
+//*
+//COB      EXEC PGM=IGYCRCTL,
+//         PARM='RENT,APOST,DATA(31),NODYNAM,LIB,OBJECT,MAP,LIST'
+//STEPLIB  DD  DSN=IGY.V6R4M0.SIGYCOMP,DISP=SHR
+//SYSPRINT DD  SYSOUT=*
+//SYSLIN   DD  DSN=&&OBJMOD,DISP=(MOD,PASS),
+//             UNIT=SYSDA,SPACE=(TRK,(10,5))
+//SYSUT1   DD  UNIT=SYSDA,SPACE=(CYL,(1,1))
+//SYSUT2   DD  UNIT=SYSDA,SPACE=(CYL,(1,1))
+//SYSUT3   DD  UNIT=SYSDA,SPACE=(CYL,(1,1))
+//SYSUT4   DD  UNIT=SYSDA,SPACE=(CYL,(1,1))
+//SYSUT5   DD  UNIT=SYSDA,SPACE=(CYL,(1,1))
+//SYSUT6   DD  UNIT=SYSDA,SPACE=(CYL,(1,1))
+//SYSUT7   DD  UNIT=SYSDA,SPACE=(CYL,(1,1))
+//SYSIN    DD  DSN=&SRCLIB(&MBR),DISP=SHR
+//SYSLIB   DD  DSN=&CPYLIB,DISP=SHR
+//*
+//LKED     EXEC PGM=IEWL,COND=(8,LT,COB),
+//         PARM='LIST,XREF,RENT,MAP'
+//SYSPRINT DD  SYSOUT=*
+//SYSLIN   DD  DSN=&&OBJMOD,DISP=(OLD,DELETE)
+//SYSLMOD  DD  DSN=&LOADLIB(&MBR),DISP=SHR
+//SYSUT1   DD  UNIT=SYSDA,SPACE=(TRK,(10,5))
+//         PEND
+//*
+//*------------------------------------------------------------------
+//* COBCLCI - Compile and Link-Edit a CICS COBOL program
+//*           Includes CICS translator step
+//*------------------------------------------------------------------
+//COBCLCI  PROC MBR=,
+//         SRCLIB='HRPAY.COBOL.SOURCE',
+//         CPYLIB='HRPAY.COBOL.COPYLIB',
+//         LOADLIB='HRPAY.CICS.LOADLIB'
+//*
+//TRN      EXEC PGM=DFHECP1$,
+//         PARM='COBOL3,SP'
+//STEPLIB  DD  DSN=CICSTS.V5R6M0.CICS.SDFHLOAD,DISP=SHR
+//SYSPRINT DD  SYSOUT=*
+//SYSIN    DD  DSN=&SRCLIB(&MBR),DISP=SHR
+//SYSLIB   DD  DSN=&CPYLIB,DISP=SHR
+//         DD  DSN=CICSTS.V5R6M0.CICS.SDFHCOB,DISP=SHR
+//SYSPUNCH DD  DSN=&&TRNOUT,DISP=(,PASS),
+//             UNIT=SYSDA,SPACE=(TRK,(10,5))
+//*
+//COB      EXEC PGM=IGYCRCTL,COND=(8,LT,TRN),
+//         PARM='RENT,APOST,DATA(31),NODYNAM,LIB,OBJECT,MAP,LIST'
+//STEPLIB  DD  DSN=IGY.V6R4M0.SIGYCOMP,DISP=SHR
+//SYSPRINT DD  SYSOUT=*
+//SYSLIN   DD  DSN=&&OBJMOD,DISP=(MOD,PASS),
+//             UNIT=SYSDA,SPACE=(TRK,(10,5))
+//SYSUT1   DD  UNIT=SYSDA,SPACE=(CYL,(1,1))
+//SYSUT2   DD  UNIT=SYSDA,SPACE=(CYL,(1,1))
+//SYSUT3   DD  UNIT=SYSDA,SPACE=(CYL,(1,1))
+//SYSUT4   DD  UNIT=SYSDA,SPACE=(CYL,(1,1))
+//SYSUT5   DD  UNIT=SYSDA,SPACE=(CYL,(1,1))
+//SYSUT6   DD  UNIT=SYSDA,SPACE=(CYL,(1,1))
+//SYSUT7   DD  UNIT=SYSDA,SPACE=(CYL,(1,1))
+//SYSIN    DD  DSN=&&TRNOUT,DISP=(OLD,DELETE)
+//SYSLIB   DD  DSN=&CPYLIB,DISP=SHR
+//         DD  DSN=CICSTS.V5R6M0.CICS.SDFHCOB,DISP=SHR
+//*
+//LKED     EXEC PGM=IEWL,COND=(8,LT,COB),
+//         PARM='LIST,XREF,RENT,MAP'
+//SYSPRINT DD  SYSOUT=*
+//SYSLIN   DD  DSN=&&OBJMOD,DISP=(OLD,DELETE)
+//         DD  DDNAME=SYSIN
+//SYSLMOD  DD  DSN=&LOADLIB(&MBR),DISP=SHR
+//SYSUT1   DD  UNIT=SYSDA,SPACE=(TRK,(10,5))
+//SYSLIB   DD  DSN=CICSTS.V5R6M0.CICS.SDFHLOAD,DISP=SHR
+//SYSIN    DD  *
+  INCLUDE SYSLIB(DFHELII)
+  NAME &MBR(R)
+/*
+//         PEND
+//*
+//*------------------------------------------------------------------
+//* BMSASM - Assemble a BMS map
+//*------------------------------------------------------------------
+//BMSASM   PROC MBR=,
+//         SRCLIB='HRPAY.BMS.SOURCE',
+//         LOADLIB='HRPAY.CICS.LOADLIB',
+//         CPYLIB='HRPAY.COBOL.COPYLIB'
+//*
+//ASMMAP   EXEC PGM=ASMA90,
+//         PARM='SYSPARM(MAP),DECK,NOOBJECT'
+//SYSPRINT DD  SYSOUT=*
+//SYSLIB   DD  DSN=SYS1.MACLIB,DISP=SHR
+//         DD  DSN=CICSTS.V5R6M0.CICS.SDFHMAC,DISP=SHR
+//SYSIN    DD  DSN=&SRCLIB(&MBR),DISP=SHR
+//SYSPUNCH DD  DSN=&&MAPOBJ,DISP=(,PASS),
+//             UNIT=SYSDA,SPACE=(TRK,(5,2))
+//SYSUT1   DD  UNIT=SYSDA,SPACE=(CYL,(1,1))
+//*
+//LKEDMAP  EXEC PGM=IEWL,COND=(8,LT,ASMMAP),
+//         PARM='LIST,XREF'
+//SYSPRINT DD  SYSOUT=*
+//SYSLIN   DD  DSN=&&MAPOBJ,DISP=(OLD,DELETE)
+//SYSLMOD  DD  DSN=&LOADLIB(&MBR),DISP=SHR
+//SYSUT1   DD  UNIT=SYSDA,SPACE=(TRK,(5,2))
+//*
+//ASMCPY   EXEC PGM=ASMA90,
+//         PARM='SYSPARM(DSECT),DECK,NOOBJECT'
+//SYSPRINT DD  SYSOUT=*
+//SYSLIB   DD  DSN=SYS1.MACLIB,DISP=SHR
+//         DD  DSN=CICSTS.V5R6M0.CICS.SDFHMAC,DISP=SHR
+//SYSIN    DD  DSN=&SRCLIB(&MBR),DISP=SHR
+//SYSPUNCH DD  DSN=&CPYLIB(&MBR),DISP=SHR
+//SYSUT1   DD  UNIT=SYSDA,SPACE=(CYL,(1,1))
+//         PEND
+//

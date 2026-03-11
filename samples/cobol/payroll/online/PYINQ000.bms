@@ -1,0 +1,198 @@
+         PRINT NOGEN
+***********************************************************************
+* PYINQ000 - BMS MAP FOR PAYROLL INQUIRY SCREEN
+*            CICS TRANSACTION: PINQ
+***********************************************************************
+PYINQMP  DFHMSD TYPE=&SYSPARM,                                        X
+               MODE=INOUT,                                             X
+               LANG=COBOL,                                             X
+               STORAGE=AUTO,                                           X
+               CTRL=(FREEKB,FRSET),                                    X
+               TIOAPFX=YES,                                            X
+               TERM=3270-2
+*
+PYINQM1  DFHMDI SIZE=(24,80),                                         X
+               LINE=1,                                                 X
+               COLUMN=1
+*
+* --- TITLE LINE ---
+         DFHMDF POS=(01,01),LENGTH=07,                                 X
+               ATTRB=(ASKIP,BRT),                                      X
+               INITIAL='PYINQ00'
+         DFHMDF POS=(01,20),LENGTH=40,                                 X
+               ATTRB=(ASKIP,BRT),                                      X
+               INITIAL='*** PAYROLL INQUIRY SYSTEM ***'
+DTEFLD   DFHMDF POS=(01,71),LENGTH=08,                                X
+               ATTRB=(ASKIP,NORM)
+*
+* --- SEARCH CRITERIA ---
+         DFHMDF POS=(03,02),LENGTH=12,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='EMPLOYEE ID:'
+EMPID    DFHMDF POS=(03,15),LENGTH=06,                                 X
+               ATTRB=(UNPROT,BRT,IC,FSET)
+         DFHMDF POS=(03,22),LENGTH=01,ATTRB=(ASKIP,DRK)
+         DFHMDF POS=(03,28),LENGTH=11,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='PAY PERIOD:'
+PAYPER   DFHMDF POS=(03,40),LENGTH=08,                                 X
+               ATTRB=(UNPROT,BRT,FSET),                                X
+               INITIAL='YYYYMMDD'
+         DFHMDF POS=(03,49),LENGTH=01,ATTRB=(ASKIP,DRK)
+*
+* --- EMPLOYEE INFO ---
+         DFHMDF POS=(05,02),LENGTH=05,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='NAME:'
+ENAME    DFHMDF POS=(05,08),LENGTH=46,                                 X
+               ATTRB=(ASKIP,NORM)
+         DFHMDF POS=(05,58),LENGTH=05,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='DEPT:'
+EDEPT    DFHMDF POS=(05,64),LENGTH=04,                                 X
+               ATTRB=(ASKIP,NORM)
+*
+* --- HOURS ---
+         DFHMDF POS=(07,02),LENGTH=30,                                 X
+               ATTRB=(ASKIP,BRT),                                      X
+               INITIAL='--- HOURS WORKED ---'
+*
+         DFHMDF POS=(08,02),LENGTH=08,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='REGULAR:'
+REGHRS   DFHMDF POS=(08,11),LENGTH=07,                                 X
+               ATTRB=(ASKIP,NORM)
+         DFHMDF POS=(08,22),LENGTH=09,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='OVERTIME:'
+OTHRS    DFHMDF POS=(08,32),LENGTH=07,                                 X
+               ATTRB=(ASKIP,NORM)
+         DFHMDF POS=(08,43),LENGTH=08,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='HOLIDAY:'
+HOLHRS   DFHMDF POS=(08,52),LENGTH=07,                                 X
+               ATTRB=(ASKIP,NORM)
+*
+         DFHMDF POS=(09,02),LENGTH=05,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='SICK:'
+SIKHRS   DFHMDF POS=(09,08),LENGTH=07,                                 X
+               ATTRB=(ASKIP,NORM)
+         DFHMDF POS=(09,22),LENGTH=09,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='VACATION:'
+VACHRS   DFHMDF POS=(09,32),LENGTH=07,                                 X
+               ATTRB=(ASKIP,NORM)
+         DFHMDF POS=(09,43),LENGTH=09,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='PERSONAL:'
+PERHRS   DFHMDF POS=(09,53),LENGTH=07,                                 X
+               ATTRB=(ASKIP,NORM)
+*
+* --- EARNINGS ---
+         DFHMDF POS=(11,02),LENGTH=30,                                 X
+               ATTRB=(ASKIP,BRT),                                      X
+               INITIAL='--- EARNINGS ---'
+*
+         DFHMDF POS=(12,02),LENGTH=08,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='REG PAY:'
+REGPAY   DFHMDF POS=(12,11),LENGTH=14,                                 X
+               ATTRB=(ASKIP,NORM)
+         DFHMDF POS=(12,28),LENGTH=07,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='OT PAY:'
+OTPAY    DFHMDF POS=(12,36),LENGTH=14,                                 X
+               ATTRB=(ASKIP,NORM)
+         DFHMDF POS=(12,53),LENGTH=06,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='GROSS:'
+GROSPY   DFHMDF POS=(12,60),LENGTH=14,                                 X
+               ATTRB=(ASKIP,BRT)
+*
+* --- TAXES ---
+         DFHMDF POS=(14,02),LENGTH=30,                                 X
+               ATTRB=(ASKIP,BRT),                                      X
+               INITIAL='--- TAXES & DEDUCTIONS ---'
+*
+         DFHMDF POS=(15,02),LENGTH=08,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='FED TAX:'
+FEDTAX   DFHMDF POS=(15,11),LENGTH=12,                                 X
+               ATTRB=(ASKIP,NORM)
+         DFHMDF POS=(15,26),LENGTH=10,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='STATE TAX:'
+STTTAX   DFHMDF POS=(15,37),LENGTH=12,                                 X
+               ATTRB=(ASKIP,NORM)
+         DFHMDF POS=(15,52),LENGTH=08,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='FICA SS:'
+FICASS   DFHMDF POS=(15,61),LENGTH=12,                                 X
+               ATTRB=(ASKIP,NORM)
+*
+         DFHMDF POS=(16,02),LENGTH=09,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='FICA MED:'
+FICAMD   DFHMDF POS=(16,12),LENGTH=12,                                 X
+               ATTRB=(ASKIP,NORM)
+         DFHMDF POS=(16,28),LENGTH=05,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='401K:'
+K401DT   DFHMDF POS=(16,34),LENGTH=12,                                 X
+               ATTRB=(ASKIP,NORM)
+         DFHMDF POS=(16,50),LENGTH=07,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='HEALTH:'
+HLTHDT   DFHMDF POS=(16,58),LENGTH=12,                                 X
+               ATTRB=(ASKIP,NORM)
+*
+* --- NET PAY ---
+         DFHMDF POS=(18,02),LENGTH=30,                                 X
+               ATTRB=(ASKIP,BRT),                                      X
+               INITIAL='--- NET PAY ---'
+         DFHMDF POS=(18,35),LENGTH=10,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='TOTAL TAX:'
+TOTTAX   DFHMDF POS=(18,46),LENGTH=14,                                 X
+               ATTRB=(ASKIP,NORM)
+         DFHMDF POS=(18,63),LENGTH=04,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='NET:'
+NETPAY   DFHMDF POS=(18,68),LENGTH=14,                                 X
+               ATTRB=(ASKIP,BRT)
+*
+* --- CHECK INFO ---
+         DFHMDF POS=(19,02),LENGTH=06,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='CHECK:'
+CHKNUM   DFHMDF POS=(19,09),LENGTH=08,                                 X
+               ATTRB=(ASKIP,NORM)
+         DFHMDF POS=(19,20),LENGTH=05,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='DATE:'
+CHKDTE   DFHMDF POS=(19,26),LENGTH=08,                                 X
+               ATTRB=(ASKIP,NORM)
+         DFHMDF POS=(19,38),LENGTH=11,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='DIRECT DEP:'
+DIRDEP   DFHMDF POS=(19,50),LENGTH=01,                                 X
+               ATTRB=(ASKIP,NORM)
+         DFHMDF POS=(19,55),LENGTH=07,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='STATUS:'
+PAYSTS   DFHMDF POS=(19,63),LENGTH=10,                                 X
+               ATTRB=(ASKIP,NORM)
+*
+* --- MESSAGE LINE ---
+MSG      DFHMDF POS=(21,02),LENGTH=70,                                 X
+               ATTRB=(ASKIP,BRT)
+*
+* --- FUNCTION KEY LINE ---
+         DFHMDF POS=(23,02),LENGTH=70,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='PF3=EXIT  PF7=PREV PERIOD  PF8=NEXT PERIOD  ENX
+               TER=INQUIRE'
+*
+         DFHMSD TYPE=FINAL
+         END

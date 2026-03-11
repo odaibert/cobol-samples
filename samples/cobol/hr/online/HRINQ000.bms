@@ -1,0 +1,170 @@
+         PRINT NOGEN
+***********************************************************************
+* HRINQ000 - BMS MAP FOR EMPLOYEE INQUIRY SCREEN
+*            CICS TRANSACTION: HINQ
+***********************************************************************
+HRINQMP  DFHMSD TYPE=&SYSPARM,                                        X
+               MODE=INOUT,                                             X
+               LANG=COBOL,                                             X
+               STORAGE=AUTO,                                           X
+               CTRL=(FREEKB,FRSET),                                    X
+               TIOAPFX=YES,                                            X
+               TERM=3270-2
+*
+HRINQM1  DFHMDI SIZE=(24,80),                                         X
+               LINE=1,                                                 X
+               COLUMN=1
+*
+* --- TITLE LINE ---
+         DFHMDF POS=(01,01),LENGTH=07,                                 X
+               ATTRB=(ASKIP,BRT),                                      X
+               INITIAL='HRINQ00'
+         DFHMDF POS=(01,20),LENGTH=40,                                 X
+               ATTRB=(ASKIP,BRT),                                      X
+               INITIAL='*** EMPLOYEE INQUIRY SYSTEM ***'
+         DFHMDF POS=(01,70),LENGTH=08,                                 X
+               ATTRB=(ASKIP,NORM)
+DTEFLD   DFHMDF POS=(01,71),LENGTH=08,                                X
+               ATTRB=(ASKIP,NORM)
+*
+* --- EMPLOYEE ID ENTRY ---
+         DFHMDF POS=(03,02),LENGTH=12,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='EMPLOYEE ID:'
+EMPID    DFHMDF POS=(03,15),LENGTH=06,                                 X
+               ATTRB=(UNPROT,BRT,IC,FSET),                             X
+               INITIAL='      '
+         DFHMDF POS=(03,22),LENGTH=01,                                 X
+               ATTRB=(ASKIP,DRK)
+*
+* --- PERSONAL INFORMATION ---
+         DFHMDF POS=(05,02),LENGTH=30,                                 X
+               ATTRB=(ASKIP,BRT),                                      X
+               INITIAL='--- PERSONAL INFORMATION ---'
+*
+         DFHMDF POS=(06,02),LENGTH=05,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='NAME:'
+LNAME    DFHMDF POS=(06,08),LENGTH=25,                                 X
+               ATTRB=(ASKIP,NORM)
+         DFHMDF POS=(06,34),LENGTH=01,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL=','
+FNAME    DFHMDF POS=(06,36),LENGTH=20,                                 X
+               ATTRB=(ASKIP,NORM)
+MINIT    DFHMDF POS=(06,57),LENGTH=01,                                 X
+               ATTRB=(ASKIP,NORM)
+*
+         DFHMDF POS=(07,02),LENGTH=04,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='SSN:'
+SSN      DFHMDF POS=(07,08),LENGTH=11,                                 X
+               ATTRB=(ASKIP,NORM)
+         DFHMDF POS=(07,25),LENGTH=04,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='DOB:'
+DOB      DFHMDF POS=(07,30),LENGTH=10,                                 X
+               ATTRB=(ASKIP,NORM)
+         DFHMDF POS=(07,45),LENGTH=07,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='GENDER:'
+GENDER   DFHMDF POS=(07,53),LENGTH=01,                                 X
+               ATTRB=(ASKIP,NORM)
+*
+* --- ADDRESS INFORMATION ---
+         DFHMDF POS=(09,02),LENGTH=30,                                 X
+               ATTRB=(ASKIP,BRT),                                      X
+               INITIAL='--- ADDRESS INFORMATION ---'
+*
+         DFHMDF POS=(10,02),LENGTH=05,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='ADDR:'
+ADDR1    DFHMDF POS=(10,08),LENGTH=30,                                 X
+               ATTRB=(ASKIP,NORM)
+ADDR2    DFHMDF POS=(11,08),LENGTH=30,                                 X
+               ATTRB=(ASKIP,NORM)
+         DFHMDF POS=(12,02),LENGTH=05,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='CITY:'
+CITY     DFHMDF POS=(12,08),LENGTH=20,                                 X
+               ATTRB=(ASKIP,NORM)
+         DFHMDF POS=(12,30),LENGTH=06,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='STATE:'
+STATE    DFHMDF POS=(12,37),LENGTH=02,                                 X
+               ATTRB=(ASKIP,NORM)
+         DFHMDF POS=(12,42),LENGTH=04,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='ZIP:'
+ZIPCD    DFHMDF POS=(12,47),LENGTH=10,                                 X
+               ATTRB=(ASKIP,NORM)
+*
+         DFHMDF POS=(13,02),LENGTH=06,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='PHONE:'
+PHONE    DFHMDF POS=(13,09),LENGTH=12,                                 X
+               ATTRB=(ASKIP,NORM)
+         DFHMDF POS=(13,25),LENGTH=06,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='EMAIL:'
+EMAIL    DFHMDF POS=(13,32),LENGTH=40,                                 X
+               ATTRB=(ASKIP,NORM)
+*
+* --- EMPLOYMENT INFORMATION ---
+         DFHMDF POS=(15,02),LENGTH=30,                                 X
+               ATTRB=(ASKIP,BRT),                                      X
+               INITIAL='--- EMPLOYMENT INFORMATION ---'
+*
+         DFHMDF POS=(16,02),LENGTH=05,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='DEPT:'
+DEPTCD   DFHMDF POS=(16,08),LENGTH=04,                                 X
+               ATTRB=(ASKIP,NORM)
+DEPTNM   DFHMDF POS=(16,14),LENGTH=30,                                X
+               ATTRB=(ASKIP,NORM)
+*
+         DFHMDF POS=(17,02),LENGTH=06,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='TITLE:'
+JTITLE   DFHMDF POS=(17,09),LENGTH=30,                                 X
+               ATTRB=(ASKIP,NORM)
+         DFHMDF POS=(17,42),LENGTH=06,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='GRADE:'
+JGRADE   DFHMDF POS=(17,49),LENGTH=02,                                 X
+               ATTRB=(ASKIP,NORM)
+*
+         DFHMDF POS=(18,02),LENGTH=10,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='HIRE DATE:'
+HIRED    DFHMDF POS=(18,13),LENGTH=10,                                 X
+               ATTRB=(ASKIP,NORM)
+         DFHMDF POS=(18,27),LENGTH=07,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='STATUS:'
+STATUS   DFHMDF POS=(18,35),LENGTH=12,                                 X
+               ATTRB=(ASKIP,NORM)
+*
+         DFHMDF POS=(19,02),LENGTH=07,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='SALARY:'
+SALARY   DFHMDF POS=(19,10),LENGTH=14,                                 X
+               ATTRB=(ASKIP,NORM)
+         DFHMDF POS=(19,27),LENGTH=09,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='PAY TYPE:'
+PAYTYP   DFHMDF POS=(19,37),LENGTH=08,                                 X
+               ATTRB=(ASKIP,NORM)
+*
+* --- MESSAGE LINE ---
+MSG      DFHMDF POS=(21,02),LENGTH=60,                                 X
+               ATTRB=(ASKIP,BRT)
+*
+* --- FUNCTION KEY LINE ---
+         DFHMDF POS=(23,02),LENGTH=70,                                 X
+               ATTRB=(ASKIP,NORM),                                     X
+               INITIAL='PF3=EXIT  PF5=BROWSE  PF7=PREV  PF8=NEXT  ENTX
+               ER=INQUIRE'
+*
+         DFHMSD TYPE=FINAL
+         END
